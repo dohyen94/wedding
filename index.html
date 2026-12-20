@@ -47,7 +47,8 @@
   .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .track::-webkit-scrollbar{display:none}
   .slide{flex:0 0 100%;scroll-snap-align:center;padding:0 24px}
-  .slide div{width:100%;aspect-ratio:2/3;background:#e0d9d0 center/cover no-repeat;border-radius:4px}
+  .slide div{width:100%;aspect-ratio:2/3;background:#e0d9d0;border-radius:4px;overflow:hidden}
+  .slide img{width:100%;height:100%;object-fit:cover;display:block}
   .dots{display:flex;justify-content:center;gap:7px;margin-top:20px}
   .dots i{width:6px;height:6px;border-radius:50%;background:#cfc8bf;transition:.3s}
   .dots i.on{background:var(--ink);transform:scale(1.25)}
@@ -228,7 +229,7 @@ const C = {
   tel: "02-501-7000",
   mapQuery: "선릉 르비르모어",           // 네이버·카카오·티맵·구글 검색어
   greeting: "우연처럼 만난 인연이\n서로에게 가장 특별한 사람이 되었습니다.\n\n이제 그 인연을 사랑으로 이어\n하나의 가정을 이루려 합니다.\n\n저희의 첫걸음을 함께해 주신다면\n오래도록 행복한 기억으로 간직하겠습니다.",
-  photoCount: 10,                           // images/01.jpg ~ 10.jpg
+  maxPhotos: 60,                            // images/01.jpg, 02.jpg … 를 자동으로 찾습니다 (최대 60장). 개수는 직접 안 바꿔도 됩니다
   howto: [
     ["지하철","2호선, 분당선 선릉역 1번 출구와 바로 연결"],
     ["버스","선릉역 하차<br>146, 333, 341, 360, 740, 1700, 2000, 8001, 9414, N13, N61"],
@@ -265,12 +266,20 @@ $('#parents').innerHTML =
   `${C.groom.father} · ${C.groom.mother} 의 장남 <b>${C.groom.name}</b><br>${C.bride.father} · ${C.bride.mother} 의 장녀 <b>${C.bride.name}</b>`;
 
 /* 갤러리 슬라이더 */
-const track=$('#track'), dots=$('#dots'), N=C.photoCount; let cur=0, timer;
-for(let i=1;i<=N;i++){
-  track.insertAdjacentHTML('beforeend',`<div class="slide"><div style="background-image:url(images/${pad(i)}.jpg)" ${i>2?'data-lazy':''}></div></div>`);
-  dots.insertAdjacentHTML('beforeend','<i></i>');
+const track=$('#track'), dots=$('#dots'); let N=0, cur=0, timer;
+async function exists(u){
+  try{ const r=await fetch(u,{method:'HEAD'}); return r.ok }
+  catch(e){ return new Promise(res=>{ const im=new Image(); im.onload=()=>res(true); im.onerror=()=>res(false); im.src=u }) }
 }
-function go(i){cur=(i+N)%N;track.scrollTo({left:cur*track.clientWidth,behavior:'smooth'});mark()}
+(async()=>{            // 01.jpg부터 차례로 찾고, 없는 번호가 나오면 멈춥니다
+  for(let i=1;i<=C.maxPhotos;i++){
+    const u=`images/${pad(i)}.jpg`;
+    if(!(await exists(u))) break;
+    track.insertAdjacentHTML('beforeend',`<div class="slide"><div><img src="${u}" alt="" decoding="async" ${i>2?'loading="lazy"':''}></div></div>`);
+    dots.insertAdjacentHTML('beforeend','<i></i>'); N++; mark();
+  }
+})();
+function go(i){if(!N)return;cur=(i+N)%N;track.scrollTo({left:cur*track.clientWidth,behavior:'smooth'});mark()}
 function mark(){[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===cur))}
 track.addEventListener('scroll',()=>{cur=Math.round(track.scrollLeft/track.clientWidth);mark()},{passive:true});
 $('#prev').onclick=()=>{go(cur-1);auto()}; $('#next').onclick=()=>{go(cur+1);auto()};
