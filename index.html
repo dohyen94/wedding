@@ -4,21 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>최도현 우야니 청첩장</title>
-<meta name="claude:search" content="한국어 모바일 청첩장 한 페이지. 커버, 인사말, 사진 슬라이드 갤러리, 달력과 카운트다운, 약도와 길찾기, 축의금 계좌 복사, 참석 여부 응답으로 이어진다. 밝고 차분한 세리프 서체 디자인. 모바일 청첩장, 웨딩 초대장이라고도 부른다.">
+<meta name="claude:search" content="한국어와 대만 번체 중국어를 오가는 모바일 청첩장 한 페이지. 커버, 인사말, 사진 슬라이드 갤러리, 달력과 카운트다운, 색을 넣은 약도 그림과 네이버·카카오·티맵·구글 길찾기 버튼, 축의금 계좌 복사, 참석 여부 응답으로 이어진다. 밝고 차분한 세리프 서체 디자인. 모바일 청첩장, 웨딩 초대장이라고도 부른다.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="최도현 ♡ 우야니 결혼식에 초대합니다">
 <meta property="og:description" content="2027년 3월 14일 · 선릉 르비르모어">
 <meta property="og:image" content="https://dohyen94.github.io/wedding/images/cover.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Noto+Serif+KR:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Noto+Serif+KR:wght@300;400;600&family=Noto+Serif+TC:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#fbfaf8; --bg2:#f3f0ec; --ink:#3a3633; --sub:#8a847d; --line:#e4dfd8; --accent:#e9a0a0;
   }
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
   html{scroll-behavior:smooth}
-  body{background:#ddd;font-family:'Noto Serif KR',serif;color:var(--ink);line-height:1.9;font-weight:300}
+  body{background:#ddd;font-family:'Noto Serif KR','Noto Serif TC',serif;color:var(--ink);line-height:1.9;font-weight:300}
+  html[lang="zh-TW"] body{font-family:'Noto Serif TC','Noto Serif KR',serif}
   main{max-width:480px;margin:0 auto;background:var(--bg);overflow:hidden}
   section{padding:72px 24px;text-align:center}
   h2{font-size:17px;font-weight:600;letter-spacing:.15em;margin-bottom:28px}
@@ -27,6 +28,12 @@
   .fade{opacity:0;transform:translateY(24px);transition:opacity 1s ease,transform 1s ease}
   .fade.show{opacity:1;transform:none}
   button{font-family:inherit;cursor:pointer}
+
+  /* 언어 전환 (우측 상단) */
+  .lang{position:fixed;z-index:50;top:max(10px,env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:100%;max-width:480px;display:flex;justify-content:flex-end;gap:6px;padding:0 12px;pointer-events:none}
+  .lang button{pointer-events:auto;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border:1px solid var(--line);border-radius:15px;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font-size:12px;line-height:1;color:var(--sub)}
+  .lang button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+  .lang .flag{width:18px;height:12px;display:block;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
 
   /* 1. cover */
   #cover{padding:56px 0 48px;background:#fff}
@@ -79,13 +86,22 @@
   #map{background:var(--bg)}
   #map .place{font-size:16px;font-weight:600;margin-bottom:2px}
   #map .addr{font-size:13px;color:var(--sub);margin-bottom:18px}
+  #map .addr .ko{display:block;margin-top:2px}
   #map .addr button{border:0;background:none;color:var(--sub);font-size:13px;margin-left:4px}
-  .mapbox{border:1px solid var(--line);border-radius:8px;background:#fff;overflow:hidden;line-height:0}
-  .mapbox img{width:100%;height:auto;display:block}
   #map .tel{font-size:13px;color:var(--sub);margin:-10px 0 18px}
+  .mapbox{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;line-height:0}
+  .mapbox svg{width:100%;height:auto;display:block}
+  .navnote{margin-top:18px;font-size:12.5px;line-height:1.8;color:var(--sub)}
+  .navnote b{color:var(--ink);font-weight:600}
+  .navs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .nv{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 8px;border-radius:10px;border:1px solid transparent;font-size:14px;font-weight:600;line-height:1.2;text-decoration:none;color:var(--ink)}
+  .nv svg{width:19px;height:19px;flex:none;display:block}
+  .nv .ic{font:800 17px/1 Arial,Helvetica,sans-serif}
+  .nv.naver{background:#03c75a;color:#fff}
+  .nv.kakao{background:#fee500;color:#191919}
+  .nv.tmap,.nv.google{background:#fff;border-color:var(--line)}
+  .nv.tmap .gr{display:inline-flex;align-items:center;gap:8px;color:#7a4cf0;background:linear-gradient(100deg,#ff3fb8 0%,#9a45f2 32%,#1677ff 64%,#1fd6a3 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
   .parking{margin-top:26px;border:1px solid var(--ink);padding:14px 10px;font-size:13px;font-weight:600;line-height:1.7}
-  .navs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:22px}
-  .navs a{border:1px solid var(--line);border-radius:6px;padding:10px 0;font-size:13px;color:var(--ink);text-decoration:none;background:#fff}
   .howto{margin-top:30px;text-align:left;font-size:13px;line-height:1.9;color:#6f6a64}
   .howto b{display:block;color:var(--ink);font-weight:600;margin-top:12px}
 
@@ -106,10 +122,7 @@
   .item.show .num{display:block}
   .item .cp{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--sub);font-size:15px}
 
-  /* 7. notice + rsvp */
-  #notice{padding:40px 24px;background:#fff}
-  .box{border:1px solid var(--line);padding:22px 16px;font-size:14px;line-height:2}
-  .box b{font-weight:600}
+  /* 7. rsvp */
   #rsvp{background:var(--bg2)}
   #rsvp p{font-size:14px;margin-bottom:26px}
   #rsvp p b{font-weight:600}
@@ -123,11 +136,29 @@
   #form .send{width:100%;margin-top:18px;padding:14px;border:0;background:var(--ink);color:#fff;font-size:14px;border-radius:3px}
   footer{padding:36px 24px 60px;text-align:center;font-size:11px;color:#b0aaa2;background:var(--bg2)}
 
-  .toast{position:fixed;left:50%;bottom:40px;transform:translate(-50%,20px);background:rgba(40,36,33,.9);color:#fff;padding:12px 20px;border-radius:24px;font-size:13px;opacity:0;pointer-events:none;transition:.3s;z-index:99}
+  .toast{position:fixed;left:50%;bottom:40px;transform:translate(-50%,20px);background:rgba(40,36,33,.9);color:#fff;padding:12px 20px;border-radius:24px;font-size:13px;opacity:0;pointer-events:none;transition:.3s;z-index:99;max-width:90vw;text-align:center;line-height:1.6}
   .toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
 <body>
+
+<!-- 언어 전환 버튼 -->
+<div class="lang" role="group" aria-label="Language">
+  <button type="button" data-l="ko" class="on" aria-pressed="true">한국어</button>
+  <button type="button" data-l="zh" aria-pressed="false">
+    <svg class="flag" viewBox="0 0 30 20" aria-hidden="true" focusable="false">
+      <rect width="30" height="20" fill="#fe0000"/><rect width="15" height="10" fill="#000095"/>
+      <g transform="translate(7.5 5)" fill="#fff"><circle r="2.6"/>
+        <path id="tw-ray" d="M0-4.5L1.1-2.3H-1.1Z"/>
+        <use href="#tw-ray" transform="rotate(30)"/><use href="#tw-ray" transform="rotate(60)"/><use href="#tw-ray" transform="rotate(90)"/>
+        <use href="#tw-ray" transform="rotate(120)"/><use href="#tw-ray" transform="rotate(150)"/><use href="#tw-ray" transform="rotate(180)"/>
+        <use href="#tw-ray" transform="rotate(210)"/><use href="#tw-ray" transform="rotate(240)"/><use href="#tw-ray" transform="rotate(270)"/>
+        <use href="#tw-ray" transform="rotate(300)"/><use href="#tw-ray" transform="rotate(330)"/>
+      </g>
+    </svg>中文
+  </button>
+</div>
+
 <main>
 
   <!-- 1. 커버 -->
@@ -141,33 +172,33 @@
 
   <!-- 2. 인사말 -->
   <section id="greeting">
-    <h2 class="fade">마침내, 서로에게</h2>
+    <h2 class="fade" data-t="greetTitle"></h2>
     <div class="body fade" id="greetBody"></div>
     <div class="parents fade" id="parents"></div>
   </section>
 
   <!-- 3. 갤러리 -->
   <section id="gallery">
-    <h2 class="fade">갤러리</h2>
+    <h2 class="fade" data-t="galleryTitle"></h2>
     <div class="slider fade">
       <div class="track" id="track"></div>
-      <button class="arrow l" id="prev" aria-label="이전">‹</button>
-      <button class="arrow r" id="next" aria-label="다음">›</button>
+      <button class="arrow l" id="prev" type="button">‹</button>
+      <button class="arrow r" id="next" type="button">›</button>
     </div>
     <div class="dots" id="dots"></div>
   </section>
 
   <!-- 4. 예식일 -->
   <section id="date">
-    <h2 class="fade">예식일 안내</h2>
+    <h2 class="fade" data-t="dateTitle"></h2>
     <div class="month fade" id="month"></div>
     <div class="cal fade" id="cal"></div>
     <div class="cd fade">
       <div class="row">
-        <div><div class="unit">Days</div><div class="pair" id="cdD"></div></div><div class="colon">:</div>
-        <div><div class="unit">Hour</div><div class="pair" id="cdH"></div></div><div class="colon">:</div>
-        <div><div class="unit">Min</div><div class="pair" id="cdM"></div></div><div class="colon">:</div>
-        <div><div class="unit">Sec</div><div class="pair" id="cdS"></div></div>
+        <div><div class="unit" data-t="uD"></div><div class="pair" id="cdD"></div></div><div class="colon">:</div>
+        <div><div class="unit" data-t="uH"></div><div class="pair" id="cdH"></div></div><div class="colon">:</div>
+        <div><div class="unit" data-t="uM"></div><div class="pair" id="cdM"></div></div><div class="colon">:</div>
+        <div><div class="unit" data-t="uS"></div><div class="pair" id="cdS"></div></div>
       </div>
       <div class="msg" id="cdMsg"></div>
     </div>
@@ -175,39 +206,40 @@
 
   <!-- 5. 오시는 길 -->
   <section id="map">
-    <h2 class="fade">오시는 길</h2>
+    <h2 class="fade" data-t="mapTitle"></h2>
     <div class="place fade" id="placeName"></div>
-    <div class="addr fade"><span id="placeAddr"></span><button id="cpAddr" aria-label="주소 복사">⧉</button></div>
+    <div class="addr fade"><span id="placeAddr"></span><button id="cpAddr" type="button">⧉</button></div>
     <div class="tel fade" id="placeTel"></div>
-    <div class="mapbox fade"><img src="images/map.jpg" alt="선릉 르비르모어 약도" loading="lazy"></div>
+    <div class="mapbox fade" id="mapbox"></div>
+    <div class="navnote fade" data-t="navNote"></div>
     <div class="navs fade" id="navs"></div>
     <div class="howto fade" id="howto"></div>
-    <div class="parking fade">주차장이 혼잡할 수 있사오니<br>대중교통을 이용해 주시기 바랍니다.</div>
+    <div class="parking fade" data-t="parking"></div>
   </section>
 
   <!-- 6. 마음 전하는 곳 -->
   <section id="account">
-    <h2 class="fade">마음 전하는 곳</h2>
-    <p class="lead fade">축하의 마음을 담아 축의금을 전달해 보세요.</p>
+    <h2 class="fade" data-t="accTitle"></h2>
+    <p class="lead fade" data-t="accLead"></p>
     <div id="accounts"></div>
   </section>
 
-  <!-- 7. 안내 + 참석 여부 -->
+  <!-- 7. 참석 여부 -->
   <section id="rsvp">
-    <h2 class="fade">참 석 여 부 확 인</h2>
-    <p class="fade">보다 여유롭고 정성스러운 예식 준비를 위해<br><b>참석 여부를 확인</b>하고 있습니다.<br><br>참석 가능 여부를 회신해 주시면 감사하겠습니다.</p>
+    <h2 class="fade" data-t="rsvpTitle"></h2>
+    <p class="fade" data-t="rsvpBody"></p>
     <div class="btns fade">
-      <button data-v="참석">참석</button>
-      <button data-v="불참석">불참석</button>
+      <button type="button" data-v="yes" data-t="attendYes"></button>
+      <button type="button" data-v="no" data-t="attendNo"></button>
     </div>
     <form id="form">
-      <label>성함</label><input id="fName" required>
-      <label>구분</label>
-      <select id="fSide"><option>신랑측</option><option>신부측</option></select>
-      <label>동행 인원 (본인 포함)</label><input id="fCnt" type="number" min="1" value="1">
-      <label>식사 여부</label>
-      <select id="fMeal"><option>식사 예정</option><option>식사 안 함</option></select>
-      <button class="send" type="submit">전달하기</button>
+      <label for="fName" data-t="fName"></label><input id="fName" required>
+      <label for="fSide" data-t="fSide"></label>
+      <select id="fSide"><option value="groom" data-t="sideGroom"></option><option value="bride" data-t="sideBride"></option></select>
+      <label for="fCnt" data-t="fCnt"></label><input id="fCnt" type="number" min="1" value="1">
+      <label for="fMeal" data-t="fMeal"></label>
+      <select id="fMeal"><option value="yes" data-t="mealYes"></option><option value="no" data-t="mealNo"></option></select>
+      <button class="send" type="submit" data-t="send"></button>
     </form>
   </section>
   <footer>© Wedding Invitation</footer>
@@ -216,56 +248,273 @@
 
 <script>
 /* ===========================================================
-   ✏️ 여기만 수정하세요 (샘플 값입니다)
+   ✏️ 설정 (여기만 수정하세요)
    =========================================================== */
 const C = {
-  groom: { name: "최도현", father: "아버지이름", mother: "어머니이름" },
-  bride: { name: "우야니", father: "아버지이름", mother: "어머니이름" },
   date: "2027-03-14T15:30:00+09:00",   // 예식 일시 (한국 시간)
-  venue: "선릉 르비르모어",
-  hall: "연회장 · 2층 웨딩홀",
-  address: "서울특별시 강남구 테헤란로 406",
-  addressNote: "(대치동 889-5) 샹제리제센터 A동 1층",
   tel: "02-501-7000",
+  addressKo: "서울특별시 강남구 테헤란로 406",   // 주소 복사 버튼이 복사하는 값 (택시 기사님께 보여 줄 수 있도록 한국어)
   mapQuery: "선릉 르비르모어",           // 네이버·카카오·티맵·구글 검색어
-  greeting: "우연처럼 만난 인연이\n서로에게 가장 특별한 사람이 되었습니다.\n\n이제 그 인연을 사랑으로 이어\n하나의 가정을 이루려 합니다.\n\n저희의 첫걸음을 함께해 주신다면\n오래도록 행복한 기억으로 간직하겠습니다.",
-  maxPhotos: 60,                            // images/01.jpg, 02.jpg … 를 자동으로 찾습니다 (최대 60장). 개수는 직접 안 바꿔도 됩니다
-  howto: [
-    ["지하철","2호선, 분당선 선릉역 1번 출구와 바로 연결"],
-    ["버스","선릉역 하차<br>146, 333, 341, 360, 740, 1700, 2000, 8001, 9414, N13, N61"],
-    ["네비게이션 &amp; 티맵","“선릉역 1번출구” 또는 “샹제리제센터 A동” 검색<br>선릉역 1번출구 앞 주차 안내 요원 배치"],
-    ["경부고속도로 이용 시","양재IC → 양재대로(가락시장방면 직진) → 도곡역 방향으로 좌회전 후 계속 직진 → 롯데백화점(강남점) → 선릉역에서 우회전 (첫번째 건물)<br>서초IC → 서초구 방면으로 직진 → 도곡역에서 좌회전(이정표 선릉역) → 롯데백화점(강남점) → 선릉역에서 우회전 (첫번째 건물)"],
-    ["중부고속도로 이용 시","올림픽대로 → 종합운동장 직진 후 두번째 신호에서 우회전 → COEX 사거리 직진 → POSCO 사거리 직진 → 선릉역 사거리에서 U턴 (첫번째 건물)"]
-  ],
-  accounts: {
-    "신랑측": [["신랑","최도현","○○은행","000-0000-0000-00"],["혼주","아버지이름","○○은행","000-0000-0000-00"],["혼주","어머니이름","○○은행","000-0000-0000-00"]],
-    "신부측": [["신부","우야니","○○은행","000-0000-0000-00"],["혼주","아버지이름","○○은행","000-0000-0000-00"],["혼주","어머니이름","○○은행","000-0000-0000-00"]]
+
+  maxPhotos: 60,   // images/01.jpg, 02.jpg … 를 자동으로 찾습니다 (최대 60장)
+  rsvpEndpoint: "",// Google Apps Script 웹앱 URL을 넣으면 응답이 시트에 저장됩니다
+
+  // 이름 (ko: 한국어 페이지, zh: 중문 페이지)
+  name: {
+    groom: { ko: "최도현", zh: "崔度炫" },
+    bride: { ko: "우야니", zh: "吳亞倪" }
   },
-  rsvpEndpoint: ""   // Google Apps Script 웹앱 URL을 넣으면 응답이 시트에 저장됩니다
+  // 혼주 성함
+  parents: {
+    groom: { father: { ko: "아버지이름", zh: "父親姓名" }, mother: { ko: "어머니이름", zh: "母親姓名" } },
+    bride: { father: { ko: "아버지이름", zh: "父親姓名" }, mother: { ko: "어머니이름", zh: "母親姓名" } }
+  },
+  // 계좌: [구분, 한국어 이름, 중문 이름, 한국어 은행, 중문 은행, 계좌번호]
+  accounts: {
+    groom: [
+      ["groom",  "최도현",     "崔度炫", "○○은행", "○○銀行", "000-0000-0000-00"],
+      ["parent", "아버지이름", "父親姓名",     "○○은행", "○○銀行", "000-0000-0000-00"],
+      ["parent", "어머니이름", "母親姓名",     "○○은행", "○○銀行", "000-0000-0000-00"]
+    ],
+    bride: [
+      ["bride",  "우야니",     "吳亞倪",     "○○은행", "○○銀行", "000-0000-0000-00"],
+      ["parent", "아버지이름", "父親姓名",     "○○은행", "○○銀行", "000-0000-0000-00"],
+      ["parent", "어머니이름", "母親姓名",     "○○은행", "○○銀行", "000-0000-0000-00"]
+    ]
+  }
+};
+
+/* ===========================================================
+   🌐 문구 (한국어 / 대만 번체 중국어)
+   =========================================================== */
+const EN_MONTH=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const T = {
+  ko: {
+    htmlLang:'ko',
+    docTitle:'최도현 우야니 청첩장',
+    venue:'선릉 르비르모어', hall:'연회장 · 2층 웨딩홀',
+    greetTitle:'마침내, 서로에게',
+    greeting:'우연처럼 만난 인연이\n서로에게 가장 특별한 사람이 되었습니다.\n\n이제 그 인연을 사랑으로 이어\n하나의 가정을 이루려 합니다.\n\n저희의 첫걸음을 함께해 주신다면\n오래도록 행복한 기억으로 간직하겠습니다.',
+    parentsLine:(p,n)=>`${p.groom.father.ko} · ${p.groom.mother.ko} 의 장남 <b>${n.groom.ko}</b><br>${p.bride.father.ko} · ${p.bride.mother.ko} 의 장녀 <b>${n.bride.ko}</b>`,
+    galleryTitle:'갤러리', prev:'이전', next:'다음',
+    dateTitle:'예식일 안내',
+    dow:['일','월','화','수','목','금','토'],
+    monthBig:m=>`${m+1}`,
+    uD:'Days', uH:'Hour', uM:'Min', uS:'Sec',
+    cdMsg:(d,over)=>over?'함께해 주셔서 감사합니다.':`결혼식이 <b>${d}일</b> 남았습니다.`,
+    dateText:d=>{const h=d.getHours();return `${d.getFullYear()}년 ${pad(d.getMonth()+1)}월 ${pad(d.getDate())}일, ${'일월화수목금토'[d.getDay()]}요일 ${h<12?'오전':'오후'} ${h%12||12}시${d.getMinutes()?` ${d.getMinutes()}분`:''}`},
+    mapTitle:'오시는 길',
+    addr:'서울특별시 강남구 테헤란로 406 (대치동 889-5) 샹제리제센터 A동 1층',
+    telLine:t=>`TEL ${t}`,
+    navs:[['naver','네이버지도'],['kakao','카카오맵'],['tmap','티맵'],['google','구글 지도']],
+    navNote:'정확한 내비게이션은 아래 <b>네이버지도</b>나 <b>카카오맵</b> 버튼을 눌러 이용해 주세요.',
+    tmapHint:'티맵 앱이 설치된 휴대폰에서 열려요. 앱이 없으면 네이버·카카오·구글을 이용해 주세요',
+    mapAlt:'선릉 르비르모어 약도',
+    howto:[
+      ['지하철','2호선, 분당선 선릉역 1번 출구와 바로 연결'],
+      ['버스','선릉역 하차<br>146, 333, 341, 360, 740, 1700, 2000, 8001, 9414, N13, N61'],
+      ['네비게이션 &amp; 티맵','“선릉역 1번출구” 또는 “샹제리제센터 A동” 검색<br>선릉역 1번출구 앞 주차 안내 요원 배치'],
+      ['경부고속도로 이용 시','양재IC → 양재대로(가락시장방면 직진) → 도곡역 방향으로 좌회전 후 계속 직진 → 롯데백화점(강남점) → 선릉역에서 우회전 (첫번째 건물)<br>서초IC → 서초구 방면으로 직진 → 도곡역에서 좌회전(이정표 선릉역) → 롯데백화점(강남점) → 선릉역에서 우회전 (첫번째 건물)'],
+      ['중부고속도로 이용 시','올림픽대로 → 종합운동장 직진 후 두번째 신호에서 우회전 → COEX 사거리 직진 → POSCO 사거리 직진 → 선릉역 사거리에서 U턴 (첫번째 건물)']
+    ],
+    parking:'주차장이 혼잡할 수 있사오니<br>대중교통을 이용해 주시기 바랍니다.',
+    accTitle:'마음 전하는 곳', accLead:'축하의 마음을 담아 축의금을 전달해 보세요.',
+    sideGroom:'신랑측', sideBride:'신부측',
+    roles:{groom:'신랑',bride:'신부',parent:'혼주'}, viewAcc:'계좌번호 보기', copyAria:'복사',
+    rsvpTitle:'참 석 여 부 확 인',
+    rsvpBody:'보다 여유롭고 정성스러운 예식 준비를 위해<br><b>참석 여부를 확인</b>하고 있습니다.<br><br>참석 가능 여부를 회신해 주시면 감사하겠습니다.',
+    attendYes:'참석', attendNo:'불참석',
+    fName:'성함', fSide:'구분', fCnt:'동행 인원 (본인 포함)', fMeal:'식사 여부', mealYes:'식사 예정', mealNo:'식사 안 함', send:'전달하기',
+    copied:'복사되었습니다', copiedAddr:'주소가 복사되었습니다',
+    thanks:'소중한 회신 감사합니다', fail:'전송에 실패했습니다. 다시 시도해 주세요', test:'(테스트) 응답 저장 주소가 아직 설정되지 않았어요'
+  },
+  zh: {
+    htmlLang:'zh-TW',
+    docTitle:`${C.name.groom.zh} ♡ ${C.name.bride.zh} 婚禮邀請函`,
+    venue:'宣陵 르비르모어', hall:'宴會廳 · 2樓婚禮廳',
+    greetTitle:'終於，遇見彼此',
+    greeting:'如偶然般相遇的緣分，\n成為了彼此最特別的人。\n\n如今，我們想將這份緣分延續為愛，\n攜手組成一個家庭。\n\n若您能與我們一同見證這第一步，\n我們會將這份幸福的回憶永遠珍藏。',
+    parentsLine:(p,n)=>`${p.groom.father.zh}、${p.groom.mother.zh} 之長子 <b>${n.groom.zh}</b><br>${p.bride.father.zh}、${p.bride.mother.zh} 之長女 <b>${n.bride.zh}</b>`,
+    galleryTitle:'婚紗相簿', prev:'上一張', next:'下一張',
+    dateTitle:'婚禮日期',
+    dow:['日','一','二','三','四','五','六'],
+    monthBig:m=>`${m+1}月`,
+    uD:'天', uH:'時', uM:'分', uS:'秒',
+    cdMsg:(d,over)=>over?'感謝您的蒞臨與祝福。':`距離婚禮還有 <b>${d}</b> 天`,
+    dateText:d=>{const h=d.getHours();return `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日 星期${'日一二三四五六'[d.getDay()]} ${h<12?'上午':'下午'} ${h%12||12}:${pad(d.getMinutes())}`},
+    mapTitle:'交通資訊',
+    addr:'首爾特別市江南區德黑蘭路406（大峙洞889-5）香榭麗舍中心 A棟 1樓<span class="ko">서울특별시 강남구 테헤란로 406 샹제리제센터 A동 1층</span>',
+    telLine:t=>`電話 +82-${t.replace(/^0/,'')}`,
+    navs:[['naver','Naver 地圖'],['kakao','Kakao 地圖'],['google','Google 地圖'],['tmap','T map']],
+    navNote:'精確導航（路線、大眾運輸）請點選下方 <b>Naver 地圖</b> 或 <b>Kakao 地圖</b>。',
+    tmapHint:'T map 需在已安裝 App 的手機上開啟，若無法開啟請改用 Google 或 Naver 地圖',
+    mapAlt:'宣陵 르비르모어 位置圖',
+    howto:[
+      ['地鐵','搭乘 2號線、盆唐線至宣陵站，1號出口可直接連通'],
+      ['公車','於宣陵站下車<br>146, 333, 341, 360, 740, 1700, 2000, 8001, 9414, N13, N61'],
+      ['導航 &amp; T map','請搜尋「선릉역 1번출구」（宣陵站1號出口）或「샹제리제센터 A동」（香榭麗舍中心 A棟）<br>宣陵站1號出口前設有停車引導人員'],
+      ['自駕・京釜高速公路','良才IC → 良才大路（往可樂市場方向直行）→ 往道谷站方向左轉後持續直行 → 樂天百貨（江南店）→ 於宣陵站右轉（第一棟建築）<br>瑞草IC → 往瑞草區方向直行 → 於道谷站左轉（路標：宣陵站）→ 樂天百貨（江南店）→ 於宣陵站右轉（第一棟建築）'],
+      ['自駕・中部高速公路','奧林匹克大路 → 直行至綜合運動場後，於第二個號誌右轉 → 直行經過 COEX 路口 → 直行經過 POSCO 路口 → 於宣陵站路口迴轉（第一棟建築）']
+    ],
+    parking:'停車位可能較為擁擠，<br>建議搭乘大眾運輸工具前往。',
+    accTitle:'傳遞心意', accLead:'若您想以禮金表達祝福，可參考以下帳戶資訊。',
+    sideGroom:'新郎方', sideBride:'新娘方',
+    roles:{groom:'新郎',bride:'新娘',parent:'家長'}, viewAcc:'查看帳號', copyAria:'複製',
+    rsvpTitle:'出 席 回 覆',
+    rsvpBody:'為了能更從容、用心地準備婚禮，<br><b>誠摯邀請您回覆是否出席</b>。<br><br>感謝您的協助與祝福。',
+    attendYes:'出席', attendNo:'無法出席',
+    fName:'姓名', fSide:'賓客身分', fCnt:'出席人數（含本人）', fMeal:'是否用餐', mealYes:'會用餐', mealNo:'不用餐', send:'送出',
+    copied:'已複製', copiedAddr:'已複製韓文地址',
+    thanks:'感謝您的回覆', fail:'傳送失敗，請再試一次', test:'（測試）尚未設定回覆儲存位址'
+  }
 };
 
 /* ===================== 아래는 동작 코드 ===================== */
 const $ = s => document.querySelector(s);
-const pad = n => String(n).padStart(2,'0');
+const $$ = s => [...document.querySelectorAll(s)];
+function pad(n){return String(n).padStart(2,'0')}
 const D = new Date(C.date);
-const DOW = ['일','월','화','수','목','금','토'];
-function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),1800)}
-function copy(t){
-  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(()=>{
-    const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();
-  }).finally(()=>toast('복사되었습니다'));
+const pickLang = () => {
+  let p=''; try{p=new URLSearchParams(location.search).get('lang')||''}catch(e){}
+  const h=(location.hash||'').replace('#','');
+  return /^(zh|tw|zh-tw)$/i.test(p)||/^(zh|tw|zh-tw)$/i.test(h)?'zh':'ko';
+};
+let L = pickLang();                        // 처음에는 항상 한국어 (링크에 #zh 또는 ?lang=zh 가 있으면 중문)
+
+function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>e.classList.remove('show'),2000)}
+function copy(text,msg){
+  (navigator.clipboard?navigator.clipboard.writeText(text):Promise.reject()).catch(()=>{
+    const a=document.createElement('textarea');a.value=text;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();
+  }).finally(()=>toast(msg||T[L].copied));
 }
 
-/* 커버 / 인사말 */
-$('#gName').textContent = C.groom.name; $('#bName').textContent = C.bride.name;
-const h = D.getHours(), ap = h<12?'오전':'오후', h12 = h%12||12;
-$('#dateText').textContent = `${D.getFullYear()}년 ${pad(D.getMonth()+1)}월 ${pad(D.getDate())}일, ${DOW[D.getDay()]}요일 ${ap} ${h12}시${D.getMinutes()?` ${D.getMinutes()}분`:''}`;
-$('#venueText').textContent = `${C.venue} ${C.hall}`;
-$('#greetBody').textContent = C.greeting;
-$('#parents').innerHTML =
-  `${C.groom.father} · ${C.groom.mother} 의 장남 <b>${C.groom.name}</b><br>${C.bride.father} · ${C.bride.mother} 의 장녀 <b>${C.bride.name}</b>`;
+/* ---------- 약도 (SVG 그림) ---------- */
+const MAPT={
+  ko:{gu:'강남구청역▲',park:'선 릉',c1:'선릉역 ①번출구와',c2:'바로 연결',bd:'분당선 선릉역',l2:'2호선 선릉역',road:'테헤란로 포스코사거리 삼성역▶',posco:'포스코',bldg:'샹제리제센터',venue:'르비르모어',lo1:'롯데백화점',lo2:'(강남점)▼',ys:'◀ 역삼역 르네상스호텔사거리',a1:'서울특별시 강남구 테헤란로 406(대치동 889-5)',a2:'샹제리제센터 A동 1층    TEL (02)501-7000'},
+  zh:{gu:'江南區廳站▲',park:'宣 陵',c1:'宣陵站 ①號出口',c2:'直接連通',bd:'盆唐線 宣陵站',l2:'2號線 宣陵站',road:'德黑蘭路 POSCO路口 三成站▶',posco:'POSCO',bldg:'香榭麗舍中心',venue:'르비르모어',lo1:'樂天百貨',lo2:'(江南店)▼',ys:'◀ 驛三站 Renaissance Hotel路口',a1:'首爾特別市江南區德黑蘭路406（大峙洞889-5）',a2:'香榭麗舍中心 A棟 1樓    TEL +82-2-501-7000'}
+};
+function mapSVG(l){
+  const m=MAPT[l], H='paint-order="stroke" stroke="#f3efe7" stroke-width="3" stroke-linejoin="round"';
+  const pill=(x,y,r,w,c,t)=>`<g transform="translate(${x} ${y}) rotate(${r})"><rect x="${-w/2}" y="-9" width="${w}" height="18" rx="9" fill="#fff" stroke="${c}" stroke-width="2"/><text y="3.6" text-anchor="middle" font-size="9.5" fill="#3a3633">${t}</text></g>`;
+  return `<svg viewBox="0 0 420 326" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${T[l].mapAlt}" style="font-family:inherit">
+<defs><clipPath id="mclip"><rect x="6" y="6" width="408" height="244" rx="12"/></clipPath></defs>
+<rect width="420" height="326" fill="#fff"/>
+<g clip-path="url(#mclip)">
+  <rect x="6" y="6" width="408" height="244" fill="#f3efe7"/>
+  <g fill="#e8e2d5"><path d="M16 114 L58 114 L84 152 L42 152Z"/><path d="M354 16 L406 16 L406 58 L354 58Z"/><path d="M270 226 L330 226 L330 246 L270 246Z"/><path d="M14 226 L70 226 L70 246 L14 246Z"/></g>
+  <path d="M118 6 L264 6 L272 40 C264 62 238 77 206 75 C170 73 140 58 126 34Z" fill="#cfe5c1" stroke="#b4d5a4" stroke-width="1.5"/>
+  <g fill="none" stroke-linecap="round">
+    <g stroke="#d9d2c3" stroke-width="11"><path d="M8 100 L76 188"/><path d="M334 6 L326 112"/><path d="M226 252 L252 72"/></g>
+    <g stroke="#fff" stroke-width="8.5"><path d="M8 100 L76 188"/><path d="M334 6 L326 112"/><path d="M226 252 L252 72"/></g>
+    <path d="M-4 209 L424 89" stroke="#e8b94a" stroke-width="20"/>
+    <path d="M-4 209 L424 89" stroke="#ffe08e" stroke-width="17"/>
+    <path d="M-4 209 L424 89" stroke="#00a84d" stroke-width="3" stroke-dasharray="8 5"/>
+    <path d="M226 252 L252 72" stroke="#f5b800" stroke-width="3" stroke-dasharray="8 5"/>
+  </g>
+  <rect x="226" y="146" width="12" height="30" rx="2" fill="#b9b3a7" transform="rotate(-10 232 161)"/>
+  <circle cx="242" cy="140" r="7.5" fill="#fff" stroke="#3a3633" stroke-width="2.5"/>
+  <text x="192" y="46" text-anchor="middle" font-size="15" letter-spacing="4" fill="#5f8f57">${m.park}</text>
+  <text x="16" y="31" font-size="10.5" fill="#3a3633" ${H}>${m.gu}</text>
+  <rect x="248" y="16" width="126" height="46" fill="#fff" stroke="#3a3633" stroke-width="1.2"/>
+  <text x="311" y="35" text-anchor="middle" font-size="11.5" fill="#3a3633">${m.c1}</text>
+  <text x="311" y="52" text-anchor="middle" font-size="11.5" fill="#3a3633">${m.c2}</text>
+  <path d="M300 62 L262 122" stroke="#3a3633" stroke-width="1.2" fill="none"/>
+  <circle cx="259" cy="128" r="7.5" fill="#3a3633"/><text x="259" y="132" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">1</text>
+  ${pill(247,104,-81.8,78,'#f5b800',m.bd)}
+  ${pill(170,160,-15.7,80,'#00a84d',m.l2)}
+  <text transform="translate(338 94) rotate(-15.7)" text-anchor="middle" font-size="9.5" fill="#3a3633" ${H}>${m.road}</text>
+  <text transform="translate(92 206) rotate(-15.7)" text-anchor="middle" font-size="10" fill="#3a3633" ${H}>${m.ys}</text>
+  <g transform="translate(300 172) rotate(-15.7)"><rect x="-46" y="-12" width="92" height="24" rx="3" fill="#d9534f"/><text y="4.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">${m.bldg}</text><text y="36" text-anchor="middle" font-size="19" font-weight="700" fill="#d9534f" ${H}>${m.venue}</text></g>
+  <rect x="356" y="162" width="52" height="30" fill="#fff" stroke="#8a847d"/><text x="382" y="181" text-anchor="middle" font-size="11" fill="#3a3633" text-decoration="underline">${m.posco}</text>
+  <text x="160" y="228" text-anchor="middle" font-size="10.5" fill="#3a3633" ${H}>${m.lo1}</text>
+  <text x="160" y="242" text-anchor="middle" font-size="10.5" fill="#3a3633" ${H}>${m.lo2}</text>
+</g>
+<rect x="6" y="6" width="408" height="244" rx="12" fill="none" stroke="#cfc9bd" stroke-width="1.5"/>
+<rect x="46" y="264" width="328" height="52" rx="4" fill="#fff" stroke="#3a3633" stroke-width="1.2"/>
+<text x="210" y="286" text-anchor="middle" font-size="11.5" fill="#3a3633">${m.a1}</text>
+<text x="210" y="305" text-anchor="middle" font-size="11.5" fill="#3a3633">${m.a2}</text>
+</svg>`;
+}
+function renderMap(){ $('#mapbox').innerHTML=mapSVG(L) }
 
-/* 갤러리 슬라이더 */
+/* ---------- 달력 / 카운트다운 ---------- */
+function renderCal(){
+  const x=T[L], y=D.getFullYear(), m=D.getMonth(), first=new Date(y,m,1).getDay(), last=new Date(y,m+1,0).getDate();
+  $('#month').innerHTML=`${x.monthBig(m)}<small>${EN_MONTH[m]}</small>`;
+  let h=x.dow.map(d=>`<div class="dow">${d}</div>`).join('');
+  for(let i=0;i<first;i++)h+='<div></div>';
+  for(let d=1;d<=last;d++){const w=(first+d-1)%7, hit=d===D.getDate(); h+=`<div class="d${w===0?' sun':''}${hit?' hit':''}"><span>${d}</span></div>`}
+  $('#cal').innerHTML=h;
+}
+function setPair(id,n){$(id).innerHTML=pad(n).split('').map(c=>`<b>${c}</b>`).join('')}
+function tick(){
+  let diff=D-new Date(); const over=diff<0; if(over)diff=0;
+  const s=Math.floor(diff/1000);
+  setPair('#cdD',Math.floor(s/86400)); setPair('#cdH',Math.floor(s%86400/3600)); setPair('#cdM',Math.floor(s%3600/60)); setPair('#cdS',s%60);
+  $('#cdMsg').innerHTML=T[L].cdMsg(Math.ceil(diff/86400000),over);
+}
+setInterval(tick,1000);
+
+/* ---------- 전체 문구 그리기 ---------- */
+function render(){
+  const x=T[L], n=C.name, q=encodeURIComponent(C.mapQuery);
+  document.documentElement.lang=x.htmlLang; document.title=x.docTitle;
+  $$('[data-t]').forEach(e=>{e.innerHTML=x[e.dataset.t]});
+  $('#gName').textContent=n.groom[L]; $('#bName').textContent=n.bride[L];
+  $('#dateText').textContent=x.dateText(D);
+  $('#venueText').textContent=`${x.venue} ${x.hall}`;
+  $('#greetBody').textContent=x.greeting;
+  $('#parents').innerHTML=x.parentsLine(C.parents,n);
+  $('#prev').setAttribute('aria-label',x.prev); $('#next').setAttribute('aria-label',x.next);
+  renderCal(); tick();
+
+  $('#placeName').innerHTML=`${x.venue}<div class="sub" style="font-weight:300">${x.hall}</div>`;
+  $('#placeAddr').innerHTML=x.addr; $('#placeTel').textContent=x.telLine(C.tel);
+  $('#cpAddr').setAttribute('aria-label',x.copyAria);
+  const urls={naver:`https://map.naver.com/p/search/${q}`,kakao:`https://map.kakao.com/link/search/${q}`,tmap:`tmap://search?name=${q}`,google:`https://www.google.com/maps/search/?api=1&query=${q}`};
+  const IC={
+    naver:'<span class="ic">N</span>',
+    kakao:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#191919" d="M12 3C6.48 3 2 6.58 2 10.9c0 2.8 1.86 5.26 4.66 6.64-.2.74-.74 2.68-.85 3.1-.13.52.19.51.4.37.17-.11 2.66-1.8 3.74-2.54.66.1 1.33.15 2.05.15 5.52 0 10-3.58 10-7.9S17.52 3 12 3z"/></svg>',
+    tmap:'<span class="ic">T</span>',
+    google:'<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>'
+  };
+  $('#navs').innerHTML=x.navs.map(([k,label])=>{
+    const u=urls[k], inner=k==='tmap'?`<span class="gr">${IC[k]}<span>${label}</span></span>`:`${IC[k]}<span>${label}</span>`;
+    return `<a class="nv ${k}" href="${u}" ${u.startsWith('http')?'target="_blank" rel="noopener"':'data-app="1"'}>${inner}</a>`;
+  }).join('');
+  $('#howto').innerHTML=x.howto.map(([t,d])=>`<b>${t}</b>${d}`).join('');
+
+  $('#accounts').innerHTML=['groom','bride'].map(side=>{
+    const rows=C.accounts[side].map(([role,nameKo,nameZh,bankKo,bankZh,num])=>`
+      <div class="item"><div class="role">${x.roles[role]}</div>
+        <div class="who"><b>${L==='ko'?nameKo:nameZh}</b>${L==='ko'?bankKo:bankZh} <u>${x.viewAcc}</u><div class="num">${num}</div></div>
+        <button class="cp" type="button" data-n="${num}" aria-label="${x.copyAria}">⧉</button></div>`).join('');
+    return `<div class="grp"><button type="button">${x[side==='groom'?'sideGroom':'sideBride']}<span>⌃</span></button><div class="list">${rows}</div></div>`;
+  }).join('');
+
+  $$('.lang button').forEach(b=>{const on=b.dataset.l===(L==='zh'?'zh':'ko'); b.classList.toggle('on',on); b.setAttribute('aria-pressed',on)});
+  renderMap();
+}
+function setLang(l){
+  L=l; render();
+  try{const u=new URL(location.href); u.searchParams.delete('lang'); u.hash=l==='zh'?'#zh':''; history.replaceState(null,'',u)}catch(e){}
+}
+$$('.lang button').forEach(b=>b.onclick=()=>{ if(b.dataset.l!==L) setLang(b.dataset.l) });
+
+/* ---------- 이벤트 ---------- */
+$('#cpAddr').onclick=()=>copy(C.addressKo,T[L].copiedAddr);
+$('#navs').addEventListener('click',e=>{
+  if(e.target.closest('a[data-app]')) setTimeout(()=>{ if(!document.hidden) toast(T[L].tmapHint) },1500);
+});
+$('#accounts').addEventListener('click',e=>{
+  const head=e.target.closest('.grp>button');
+  if(head){const g=head.parentElement,l=g.querySelector('.list');g.classList.toggle('open');l.style.maxHeight=g.classList.contains('open')?l.scrollHeight+'px':0;return}
+  const u=e.target.closest('.item u');
+  if(u){u.closest('.item').classList.toggle('show');const l=u.closest('.list');l.style.maxHeight=l.scrollHeight+'px';return}
+  const cp=e.target.closest('.cp'); if(cp) copy(cp.dataset.n);
+});
+
+/* ---------- 갤러리 ---------- */
 const track=$('#track'), dots=$('#dots'); let N=0, cur=0, timer;
 async function exists(u){
   try{ const r=await fetch(u,{method:'HEAD'}); return r.ok }
@@ -288,84 +537,26 @@ mark(); auto();
 track.addEventListener('touchstart',()=>clearInterval(timer),{passive:true});
 track.addEventListener('touchend',auto,{passive:true});
 
-/* 달력 */
-const y=D.getFullYear(), m=D.getMonth(), first=new Date(y,m,1).getDay(), last=new Date(y,m+1,0).getDate();
-$('#month').innerHTML=`${m+1}<small>${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m]}</small>`;
-let cal=DOW.map(d=>`<div class="dow">${d}</div>`).join('');
-for(let i=0;i<first;i++)cal+='<div></div>';
-for(let d=1;d<=last;d++){
-  const w=(first+d-1)%7, hit=d===D.getDate();
-  cal+=`<div class="d${w===0?' sun':''}${hit?' hit':''}"><span>${d}</span></div>`;
-}
-$('#cal').innerHTML=cal;
-
-/* 카운트다운 */
-function setPair(id,n){$(id).innerHTML=pad(n).split('').map(c=>`<b>${c}</b>`).join('')}
-function tick(){
-  let diff=D-new Date(); const over=diff<0; if(over)diff=0;
-  const s=Math.floor(diff/1000);
-  setPair('#cdD',Math.floor(s/86400)); setPair('#cdH',Math.floor(s%86400/3600));
-  setPair('#cdM',Math.floor(s%3600/60)); setPair('#cdS',s%60);
-  const days=Math.ceil(diff/86400000);
-  $('#cdMsg').innerHTML=over?'함께해 주셔서 감사합니다.':`결혼식이 <b>${days}일</b> 남았습니다.`;
-}
-tick(); setInterval(tick,1000);
-
-/* 오시는 길 */
-$('#placeName').innerHTML=`${C.venue}<div class="sub" style="font-weight:300">${C.hall}</div>`;
-$('#placeAddr').textContent=`${C.address} ${C.addressNote}`;
-$('#placeTel').textContent=`TEL ${C.tel}`;
-$('#cpAddr').onclick=()=>copy(C.address);
-const q=encodeURIComponent(C.mapQuery);
-$('#navs').innerHTML=[
-  ['N','네이버',`https://map.naver.com/p/search/${q}`],
-  ['K','카카오',`https://map.kakao.com/link/search/${q}`],
-  ['T','티맵',`tmap://search?name=${q}`],
-  ['G','구글',`https://www.google.com/maps/search/?api=1&query=${q}`]
-].map(([i,n,u])=>`<a href="${u}" ${u.startsWith('http')?'target="_blank" rel="noopener"':'data-app="1"'}>${i} ${n}</a>`).join('');
-document.querySelectorAll('#navs a[data-app]').forEach(a=>a.addEventListener('click',()=>{
-  setTimeout(()=>{ if(!document.hidden) toast('티맵 앱이 설치된 휴대폰에서 열려요. 앱이 없으면 네이버·카카오·구글을 이용해 주세요') },1500);
-}));
-$('#howto').innerHTML=C.howto.map(([t,d])=>`<b>${t}</b>${d}`).join('');
-
-/* 계좌 */
-let html='';
-Object.entries(C.accounts).forEach(([side,rows])=>{
-  html+=`<div class="grp"><button>${side}<span>⌃</span></button><div class="list">`+
-  rows.map(([role,name,bank,num])=>`
-    <div class="item"><div class="role">${role}</div>
-      <div class="who"><b>${name}</b>${bank} <u>계좌번호 보기</u><div class="num">${num}</div></div>
-      <button class="cp" data-n="${num}" aria-label="복사">⧉</button></div>`).join('')+`</div></div>`;
-});
-$('#accounts').innerHTML=html;
-document.querySelectorAll('.grp>button').forEach(b=>b.onclick=()=>{
-  const g=b.parentElement, l=g.querySelector('.list'); g.classList.toggle('open');
-  l.style.maxHeight=g.classList.contains('open')?l.scrollHeight+'px':0;
-});
-document.querySelectorAll('.item u').forEach(u=>u.onclick=()=>{
-  u.closest('.item').classList.toggle('show');
-  const l=u.closest('.list'); l.style.maxHeight=l.scrollHeight+'px';
-});
-document.querySelectorAll('.cp').forEach(b=>b.onclick=()=>copy(b.dataset.n));
-
-/* 참석 여부 */
+/* ---------- 참석 여부 ---------- */
 let attend='';
-document.querySelectorAll('.btns button').forEach(b=>b.onclick=()=>{
+$$('.btns button').forEach(b=>b.onclick=()=>{
   attend=b.dataset.v;
-  document.querySelectorAll('.btns button').forEach(x=>x.classList.toggle('on',x===b));
+  $$('.btns button').forEach(x=>x.classList.toggle('on',x===b));
   $('#form').classList.add('show');
 });
 $('#form').onsubmit=async e=>{
   e.preventDefault();
-  const data={attend,name:$('#fName').value,side:$('#fSide').value,count:$('#fCnt').value,meal:$('#fMeal').value,at:new Date().toISOString()};
-  if(!C.rsvpEndpoint){toast('(테스트) 응답 저장 주소가 아직 설정되지 않았어요');console.log(data);return}
-  try{await fetch(C.rsvpEndpoint,{method:'POST',mode:'no-cors',body:JSON.stringify(data)});toast('소중한 회신 감사합니다');$('#form').reset();$('#form').classList.remove('show')}
-  catch{toast('전송에 실패했습니다. 다시 시도해 주세요')}
+  const data={attend,name:$('#fName').value,side:$('#fSide').value,count:$('#fCnt').value,meal:$('#fMeal').value,lang:L,at:new Date().toISOString()};
+  if(!C.rsvpEndpoint){toast(T[L].test);console.log(data);return}
+  try{await fetch(C.rsvpEndpoint,{method:'POST',mode:'no-cors',body:JSON.stringify(data)});toast(T[L].thanks);$('#form').reset();$('#form').classList.remove('show')}
+  catch(err){toast(T[L].fail)}
 };
 
-/* 스크롤 등장 효과 */
+/* ---------- 스크롤 등장 효과 ---------- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.15});
-document.querySelectorAll('.fade').forEach(el=>io.observe(el));
+$$('.fade').forEach(el=>io.observe(el));
+
+render();
 </script>
 </body>
 </html>
