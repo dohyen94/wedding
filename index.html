@@ -182,7 +182,7 @@
 
 <!-- 언어 전환 버튼 -->
 <div class="lang" role="group" aria-label="Language">
-  <button type="button" data-l="ko" class="on" aria-pressed="true">한국어</button>
+  <button type="button" data-l="ko" class="on" aria-pressed="true"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true" focusable="false"><rect width="30" height="20" fill="#fff"/><g transform="translate(15 10)"><path d="M-4 0a4 4 0 0 1 8 0a2 2 0 0 1-4 0a2 2 0 0 0-4 0z" fill="#cd2e3a"/><path d="M-4 0a4 4 0 0 0 8 0a2 2 0 0 0-4 0a2 2 0 0 1-4 0z" fill="#0047a0"/><g fill="#000"><g transform="rotate(-56.3) translate(0 -8.4)"><rect x="-2.3" y="-1.6" width="4.6" height=".8"/><rect x="-2.3" y="-0.4" width="4.6" height=".8"/><rect x="-2.3" y="0.7999999999999999" width="4.6" height=".8"/></g><g transform="rotate(56.3) translate(0 -8.4)"><rect x="-2.3" y="-1.6" width="1.9" height=".8"/><rect x=".4" y="-1.6" width="1.9" height=".8"/><rect x="-2.3" y="-0.4" width="4.6" height=".8"/><rect x="-2.3" y="0.7999999999999999" width="1.9" height=".8"/><rect x=".4" y="0.7999999999999999" width="1.9" height=".8"/></g><g transform="rotate(-123.7) translate(0 -8.4)"><rect x="-2.3" y="-1.6" width="4.6" height=".8"/><rect x="-2.3" y="-0.4" width="1.9" height=".8"/><rect x=".4" y="-0.4" width="1.9" height=".8"/><rect x="-2.3" y="0.7999999999999999" width="4.6" height=".8"/></g><g transform="rotate(123.7) translate(0 -8.4)"><rect x="-2.3" y="-1.6" width="1.9" height=".8"/><rect x=".4" y="-1.6" width="1.9" height=".8"/><rect x="-2.3" y="-0.4" width="1.9" height=".8"/><rect x=".4" y="-0.4" width="1.9" height=".8"/><rect x="-2.3" y="0.7999999999999999" width="1.9" height=".8"/><rect x=".4" y="0.7999999999999999" width="1.9" height=".8"/></g></g></g></svg>한국어</button>
   <button type="button" data-l="zh" aria-pressed="false">
     <svg class="flag" viewBox="0 0 30 20" aria-hidden="true" focusable="false">
       <rect width="30" height="20" fill="#fe0000"/><rect width="15" height="10" fill="#000095"/>
@@ -303,15 +303,15 @@ const C = {
   },
   // 혼주 성함
   parents: {
-    groom: { father: { ko: "아버지이름", zh: "父親姓名" }, mother: { ko: "어머니이름", zh: "母親姓名" } },
-    bride: { father: { ko: "아버지이름", zh: "父親姓名" }, mother: { ko: "어머니이름", zh: "母親姓名" } }
+    groom: { father: { ko: "최광수", zh: "최광수" }, mother: { ko: "주인숙", zh: "주인숙" } },
+    bride: { father: { ko: "우홍셩", zh: "우홍셩" }, mother: { ko: "우이핑", zh: "우이핑" } }
   },
   // 계좌: [구분, 한국어 이름, 중문 이름, 한국어 은행, 중문 은행, 계좌번호]
   accounts: {
     groom: [
       ["groom",  "최도현", "崔度炫", "KB국민은행", "KB國民銀行", "92114093954"],
-      ["father", "",       "",       "SC제일은행", "SC第一銀行", "107-20-144688"],
-      ["mother", "",       "",       "우리은행",   "友利銀行",   "1002-464-228494"]
+      ["father", "최광수", "최광수", "SC제일은행", "SC第一銀行", "107-20-144688"],
+      ["mother", "주인숙", "주인숙", "우리은행",   "友利銀行",   "1002-464-228494"]
     ],
     bride: []    // 비워 두면 칸만 보이고 눌러도 열리지 않습니다
   }
@@ -328,7 +328,7 @@ const T = {
     venue:'선릉 르비르모어', hall:'연회장 · 2층 웨딩홀',
     greetTitle:'마침내, 서로에게',
     greeting:'우연처럼 만난 인연이\n서로에게 가장 특별한 사람이 되었습니다.\n\n이제 그 인연을 사랑으로 이어\n하나의 가정을 이루려 합니다.\n\n저희의 첫걸음을 함께해 주신다면\n오래도록 행복한 기억으로 간직하겠습니다.',
-    parentsLine:(p,n)=>`${p.groom.father.ko} · ${p.groom.mother.ko} 의 장남 <b>${n.groom.ko}</b><br>${p.bride.father.ko} · ${p.bride.mother.ko} 의 장녀 <b>${n.bride.ko}</b>`,
+    parentsLine:(p,n)=>`${p.groom.father.ko} · ${p.groom.mother.ko}의 장남 <b>${n.groom.ko}</b><br>${p.bride.father.ko} · ${p.bride.mother.ko}의 장녀 <b>${n.bride.ko}</b>`,
     galleryTitle:'갤러리', prev:'이전', next:'다음',
     dateTitle:'예식일 안내',
     dow:['일','월','화','수','목','금','토'],
@@ -339,7 +339,7 @@ const T = {
     mapTitle:'오시는 길',
     addr:'서울특별시 강남구 테헤란로 406(대치동 889-5)<br>샹제리제센터 A동 2층', copyBtn:'샹제리제센터A동 복사하기',
     navs:[['naver','네이버지도'],['kakao','카카오맵'],['tmap','티맵'],['google','구글 지도']],
-    navNote:'정확한 내비게이션은 아래 <b>내비게이션 버튼</b>을 눌러 이용해 주세요.',
+    navNote:'정확한 웨딩홀 위치는 아래 <b>내비게이션 버튼</b>을 눌러 이용해 주세요.',
     tmapHint:'티맵 앱이 설치된 휴대폰에서 열려요. 앱이 없으면 네이버·카카오·구글을 이용해 주세요',
     mapAlt:'선릉 르비르모어 약도',
     howto:[
@@ -380,7 +380,7 @@ const T = {
     mapTitle:'交通資訊',
     addr:'首爾特別市江南區德黑蘭路406（大峙洞889-5）<br>香榭麗舍中心 A棟 2樓<span class="ko">샹제리제센터 A동 2층</span>', copyBtn:'複製「샹제리제센터A동」',
     navs:[['naver','Naver 地圖'],['kakao','Kakao 地圖'],['google','Google 地圖'],['tmap','T map']],
-    navNote:'如需精確導航，請點選下方<b>導航按鈕</b>使用。',
+    navNote:'如需確認婚禮場地的精確位置，請點選下方<b>導航按鈕</b>。',
     tmapHint:'T map 需在已安裝 App 的手機上開啟，若無法開啟請改用 Google 或 Naver 地圖',
     mapAlt:'宣陵 르비르모어 位置圖',
     howto:[
