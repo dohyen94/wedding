@@ -89,9 +89,9 @@
   #map{background:var(--bg)}
   #map .place{font-size:16px;font-weight:600;margin-bottom:2px}
   #map .addr{font-size:13.5px;color:var(--ink);margin:16px 0 0;line-height:1.8}
-  #map .addr .ko{display:block;margin-top:2px}
-  #map .addr button{display:flex;align-items:center;justify-content:center;width:38px;height:38px;margin:10px auto 0;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--sub)}
-  #map .addr button svg{width:18px;height:18px}
+  #map .addr .ko{display:inline;margin-top:0}
+  #map .addr button{display:inline-flex;vertical-align:middle;align-items:center;justify-content:center;width:32px;height:32px;margin:0 0 0 8px;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--sub)}
+  #map .addr button svg{width:16px;height:16px}
   #map .tel{font-size:13px;color:var(--sub);margin:-10px 0 18px}
   .mapbox{border-radius:14px;background:#f4f1ea;overflow:hidden;line-height:0;box-shadow:0 1px 3px rgba(0,0,0,.08)}
   .mapbox svg,.mapbox img{width:100%;height:auto;display:block}
@@ -384,7 +384,7 @@ const T = {
     cdMsg:(d,over)=>over?'感謝您的蒞臨與祝福。':`距離婚禮還有 <b>${d}</b> 天`,
     dateText:d=>{const h=d.getHours();return `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日 星期${'日一二三四五六'[d.getDay()]} ${h<12?'上午':'下午'} ${h%12||12}:${pad(d.getMinutes())}`},
     mapTitle:'交通資訊',
-    addr:'首爾特別市江南區德黑蘭路406（大峙洞889-5）<br>香榭麗舍中心 A棟 2樓<span class="ko">샹제리제센터 A동 2층</span>', copyBtn:'複製「샹제리제센터A동」',
+    addr:'首爾特別市江南區德黑蘭路406（大峙洞889-5）<br>香榭麗舍中心 A棟 2樓<br><span class="ko">샹제리제센터 A동 2층</span>', copyBtn:'複製「샹제리제센터A동」',
     navs:[['naver','Naver 地圖'],['kakao','Kakao 地圖'],['google','Google 地圖'],['tmap','T map']],
     navNote:'如需確認婚禮場地的精確位置，請點選下方<b>導航按鈕</b>。',
     tmapHint:'T map 需在已安裝 App 的手機上開啟，若無法開啟請改用 Google 或 Naver 地圖',
@@ -546,8 +546,15 @@ track.addEventListener('scroll',()=>{
   if(loaded){clearTimeout(settle);settle=setTimeout(()=>{if(Math.round(track.scrollLeft/W())>=N){jump(0);cur=0;mark()}},140)}
 },{passive:true});
 $('#prev').onclick=()=>{go(cur-1);auto()}; $('#next').onclick=()=>{go(cur+1);auto()};
-function auto(){clearInterval(timer);timer=setInterval(()=>go(cur+1),3800)}
-mark(); auto();
+let inView=false, seen=false;
+function auto(){clearInterval(timer); if(inView) timer=setInterval(()=>go(cur+1),3800)}
+mark();
+// 갤러리가 화면에 들어왔을 때부터 첫 장에서 시작하고 자동으로 넘깁니다 (벗어나면 멈춤)
+new IntersectionObserver(es=>{
+  inView=es[0].isIntersecting;
+  if(inView&&!seen){seen=true; cur=0; track.style.scrollSnapType='none'; track.scrollLeft=0; track.style.scrollSnapType=''; mark()}
+  auto();
+},{threshold:.35}).observe($('#gallery'));
 track.addEventListener('touchstart',()=>clearInterval(timer),{passive:true});
 track.addEventListener('touchend',auto,{passive:true});
 
