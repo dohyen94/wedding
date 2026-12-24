@@ -41,7 +41,7 @@
   #cover .names{font-size:20px;line-height:1.8;margin:6px 0 12px}
   #cover .namesEn{margin:0 0 40px;font-family:'Cormorant Garamond',serif;font-size:14px;font-weight:500;letter-spacing:.42em;padding-left:.42em;color:var(--sub)}
   #cover .namesEn i{font-weight:400;margin:0 .15em;color:var(--accent)}
-  #cover .photo{width:78%;aspect-ratio:2/3;margin:0 auto 36px;background:#e8e2da center/cover no-repeat;background-image:url(images/11.jpg),url(images/cover.jpg)}
+  #cover .photo{width:78%;aspect-ratio:2/3;margin:0 auto 36px;background:#e8e2da center/cover no-repeat;background-image:var(--cover-img,url(images/11.jpg),url(images/cover.jpg))}
   #cover .info{font-size:15px;line-height:2}
   #cover .en{font-size:12px;color:var(--sub);margin-top:22px;line-height:1.7}
 
@@ -152,7 +152,7 @@
   /* 오프닝: 블러가 풀리며 나타나는 영화 타이틀 */
   .intro{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;background:#fbfaf8;color:#4a403b;transition:opacity 1.3s ease}
   .intro.out{opacity:0;pointer-events:none}
-  .intro .bg{position:absolute;inset:0;background:url(images/11.jpg) center/cover no-repeat,url(images/cover.jpg) center/cover no-repeat;opacity:0;filter:blur(18px);transform:scale(1.06);animation:photoIn 2.2s ease 6.3s forwards}
+  .intro .bg{position:absolute;inset:0;background-image:var(--cover-img,url(images/11.jpg),url(images/cover.jpg));background-size:cover;background-position:center;background-repeat:no-repeat;opacity:0;filter:blur(18px);transform:scale(1.06);animation:photoIn 2.2s ease 6.3s forwards}
   @keyframes photoIn{to{opacity:1;filter:blur(0);transform:scale(1)}}
   .intro .stage{position:relative;z-index:2;width:100%;padding:0 8vw;text-align:center;animation:stageOut 1.2s ease 6s forwards}
   @keyframes stageOut{to{opacity:0}}
@@ -297,6 +297,7 @@ const C = {
   copyText: "샹제리제센터A동",   // 복사 버튼이 복사하는 값
   mapQuery: "선릉 르비르모어",           // 네이버·카카오·티맵·구글 검색어
 
+  photoVer: "1",   // 사진을 바꿔 올렸는데 예전 사진이 보이면 이 숫자를 올리세요 ("2", "3"…). 새 사진을 강제로 다시 불러옵니다
   maxPhotos: 60,   // images/01.jpg ~ 60.jpg 중 있는 사진을 번호 순서대로 자동으로 찾습니다 (중간에 번호가 비어도 괜찮아요)
   excludePhotos: [],   // 갤러리에서 뺄 사진 번호를 넣으세요 (예: [3, 7]). 비워 두면 있는 사진이 모두 순서대로 나옵니다
   rsvpEndpoint: "",// Google Apps Script 웹앱 URL을 넣으면 응답이 시트에 저장됩니다
@@ -414,6 +415,7 @@ const T = {
 
 /* ===================== 아래는 동작 코드 ===================== */
 const $ = s => document.querySelector(s);
+document.documentElement.style.setProperty('--cover-img',`url("images/11.jpg?v=${C.photoVer}"),url("images/cover.jpg?v=${C.photoVer}")`);
 const $$ = s => [...document.querySelectorAll(s)];
 function pad(n){return String(n).padStart(2,'0')}
 const D = new Date(C.date);
@@ -520,9 +522,9 @@ async function exists(u){
 }
 (async()=>{            // 있는 사진을 한꺼번에 확인한 뒤, 번호 순서대로 보여 줍니다 (빠진 번호·제외 번호는 건너뜀)
   const nums=[]; for(let i=1;i<=C.maxPhotos;i++) if(!C.excludePhotos.includes(i)) nums.push(i);
-  const ok=await Promise.all(nums.map(i=>exists(`images/${pad(i)}.jpg`)));
+  const ok=await Promise.all(nums.map(i=>exists(`images/${pad(i)}.jpg?v=${C.photoVer}`)));
   nums.filter((_,k)=>ok[k]).forEach((i,k)=>{
-    track.insertAdjacentHTML('beforeend',`<div class="slide"><div><img src="images/${pad(i)}.jpg" alt="" decoding="async" ${k>1?'loading="lazy"':''}></div></div>`);
+    track.insertAdjacentHTML('beforeend',`<div class="slide"><div><img src="images/${pad(i)}.jpg?v=${C.photoVer}" alt="" decoding="async" ${k>1?'loading="lazy"':''}></div></div>`);
     dots.insertAdjacentHTML('beforeend','<i></i>'); N++;
   });
   mark();
