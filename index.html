@@ -8,7 +8,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="최도현 ♡ 우야니 결혼식에 초대합니다">
 <meta property="og:description" content="2027년 3월 14일 · 선릉 르비르모어">
-<meta property="og:image" content="https://dohyen94.github.io/wedding/images/19.jpg">
+<meta property="og:image" content="https://dohyen94.github.io/wedding/images/11.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Allura&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Serif+KR:wght@300;400;600&family=Noto+Serif+TC:wght@300;400;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -41,7 +41,7 @@
   #cover .names{font-size:20px;line-height:1.8;margin:6px 0 12px}
   #cover .namesEn{margin:0 0 40px;font-family:'Cormorant Garamond',serif;font-size:14px;font-weight:500;letter-spacing:.42em;padding-left:.42em;color:var(--sub)}
   #cover .namesEn i{font-weight:400;margin:0 .15em;color:var(--accent)}
-  #cover .photo{width:78%;aspect-ratio:2/3;margin:0 auto 36px;background:#e8e2da center/cover no-repeat;background-image:url(images/19.jpg),url(images/cover.jpg)}
+  #cover .photo{width:78%;aspect-ratio:2/3;margin:0 auto 36px;background:#e8e2da center/cover no-repeat;background-image:url(images/11.jpg),url(images/cover.jpg)}
   #cover .info{font-size:15px;line-height:2}
   #cover .en{font-size:12px;color:var(--sub);margin-top:22px;line-height:1.7}
 
@@ -152,7 +152,7 @@
   /* 오프닝: 블러가 풀리며 나타나는 영화 타이틀 */
   .intro{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;background:#fbfaf8;color:#4a403b;transition:opacity 1.3s ease}
   .intro.out{opacity:0;pointer-events:none}
-  .intro .bg{position:absolute;inset:0;background:url(images/19.jpg) center/cover no-repeat,url(images/cover.jpg) center/cover no-repeat;opacity:0;filter:blur(18px);transform:scale(1.06);animation:photoIn 2.2s ease 6.3s forwards}
+  .intro .bg{position:absolute;inset:0;background:url(images/11.jpg) center/cover no-repeat,url(images/cover.jpg) center/cover no-repeat;opacity:0;filter:blur(18px);transform:scale(1.06);animation:photoIn 2.2s ease 6.3s forwards}
   @keyframes photoIn{to{opacity:1;filter:blur(0);transform:scale(1)}}
   .intro .stage{position:relative;z-index:2;width:100%;padding:0 8vw;text-align:center;animation:stageOut 1.2s ease 6s forwards}
   @keyframes stageOut{to{opacity:0}}
@@ -298,7 +298,7 @@ const C = {
   mapQuery: "선릉 르비르모어",           // 네이버·카카오·티맵·구글 검색어
 
   maxPhotos: 60,   // images/01.jpg ~ 60.jpg 중 있는 사진을 번호 순서대로 자동으로 찾습니다 (중간에 번호가 비어도 괜찮아요)
-  excludePhotos: [2, 9, 11, 12, 19],   // 갤러리에서 뺄 사진 번호 (19번은 표지로만 사용)
+  excludePhotos: [],   // 갤러리에서 뺄 사진 번호를 넣으세요 (예: [3, 7]). 비워 두면 있는 사진이 모두 순서대로 나옵니다
   rsvpEndpoint: "",// Google Apps Script 웹앱 URL을 넣으면 응답이 시트에 저장됩니다
 
   nameEn: { groom: "DOHYUN", bride: "YANI" },   // 영어 이름 (표지에 표시)
